@@ -1,0 +1,350 @@
+<!-- ============ Cabecera ============ -->
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-xl">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Principal">
+    <a href="#inicio" class="group flex items-center gap-3" aria-label="Inicio">
+      <span class="grid size-9 place-items-center rounded-full border border-gold/40 bg-gradient-to-br from-gold/20 to-transparent font-display text-lg italic text-gold-2 transition group-hover:border-gold">MA</span>
+      <span class="text-sm font-medium tracking-wide text-ivory/90">Manuel Alexandro</span>
+    </a>
+    <ul class="hidden items-center gap-8 text-sm text-mute md:flex">
+      @for (e of enlaces; track e.href) {
+        <li><a [href]="e.href" class="transition hover:text-ivory">{{ e.texto }}</a></li>
+      }
+    </ul>
+    <div class="flex items-center gap-2">
+      <a [href]="perfil.whatsappUrl" target="_blank" rel="noopener"
+         class="hidden rounded-full bg-gold px-5 py-2 text-sm font-semibold text-ink shadow-[0_0_30px_-8px] shadow-gold/60 transition hover:bg-gold-2 sm:inline-block">Hablemos</a>
+      <button type="button" class="grid size-10 place-items-center rounded-full border border-line md:hidden"
+              [attr.aria-expanded]="menuAbierto()" aria-controls="menu-movil" aria-label="Abrir menú"
+              (click)="menuAbierto.set(!menuAbierto())">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6">
+          @if (menuAbierto()) { <path d="M6 6l12 12M18 6L6 18"/> } @else { <path d="M4 8h16M4 16h16"/> }
+        </svg>
+      </button>
+    </div>
+  </nav>
+  @if (menuAbierto()) {
+    <div id="menu-movil" class="border-t border-line bg-ink/95 px-5 pb-6 pt-2 md:hidden">
+      @for (e of enlaces; track e.href) {
+        <a [href]="e.href" (click)="menuAbierto.set(false)" class="block border-b border-line py-4 font-display text-2xl">{{ e.texto }}</a>
+      }
+      <a [href]="perfil.whatsappUrl" target="_blank" rel="noopener" class="mt-6 block rounded-full bg-gold py-3 text-center font-semibold text-ink">Escríbeme por WhatsApp</a>
+    </div>
+  }
+</header>
+
+<main>
+  <!-- ============ Portada ============ -->
+  <section id="inicio" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:min-h-svh lg:pb-28">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <div class="halo absolute -top-40 left-1/2 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-gold/15 blur-[120px]"></div>
+      <div class="halo absolute top-1/3 -right-40 h-[28rem] w-[28rem] rounded-full bg-amber-700/10 blur-[110px]" style="animation-delay:-6s"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
+    </div>
+
+    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p class="rise inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-4 py-1.5 text-xs font-medium tracking-wide text-mute">
+          <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span></span>
+          Disponible para nuevos proyectos
+        </p>
+        <h1 class="rise mt-7 font-display text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.98] tracking-tight" style="animation-delay:.08s">
+          Webs y sistemas <em class="text-gold-grad pr-1">a medida</em> que hacen crecer tu negocio.
+        </h1>
+        <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-mute" style="animation-delay:.18s">
+          Soy <strong class="font-medium text-ivory">Manuel Alexandro Legra</strong>, desarrollador full stack. Diseño, programo y publico
+          aplicaciones web elegantes, rápidas y fáciles de usar: de la idea a internet, con todo listo para vender.
+        </p>
+        <div class="rise mt-10 flex flex-wrap items-center gap-4" style="animation-delay:.28s">
+          <a [href]="perfil.whatsappUrl" target="_blank" rel="noopener"
+             class="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink shadow-[0_10px_40px_-10px] shadow-gold/70 transition hover:-translate-y-0.5 hover:bg-gold-2">
+            <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4 11.8 11.8 0 0 0 8.3-20.1Z"/></svg>
+            Pide tu presupuesto
+          </a>
+          <a href="#proyectos" class="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-medium text-ivory transition hover:border-gold/60 hover:text-gold-2">
+            Ver proyectos
+            <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+        <p class="rise mt-10 text-sm text-mute/80" style="animation-delay:.38s">
+          Angular · NestJS · PostgreSQL · React · AWS · Vercel
+        </p>
+      </div>
+
+      <!-- Composición de capturas -->
+      <div class="rise relative mx-auto w-full max-w-xl lg:max-w-none" style="animation-delay:.3s" aria-hidden="true">
+        <div class="borde-oro relative rotate-[-2deg] overflow-hidden rounded-2xl bg-ink-3 shadow-2xl shadow-black/60 transition duration-700 hover:rotate-0">
+          <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
+            <span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span>
+            <span class="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 text-[11px] text-mute">movilexxx-one.vercel.app</span>
+          </div>
+          <img src="/img/proyectos/movilexxx.jpg" alt="" width="1440" height="900" class="block w-full" fetchpriority="high" />
+        </div>
+        <div class="borde-oro absolute -bottom-10 -left-4 w-[34%] rotate-[4deg] overflow-hidden rounded-[1.6rem] border-[6px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/70 sm:-left-10">
+          <img src="/img/proyectos/ninas-movil.jpg" alt="" width="780" height="1688" class="block w-full rounded-[1.1rem]" />
+        </div>
+        <div class="absolute -top-6 -right-3 rounded-2xl border border-line bg-ink-2/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-6">
+          <p class="font-display text-3xl leading-none text-gold-2">3</p>
+          <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-mute">sistemas en producción</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Cifras ============ -->
+  <section class="border-y border-line bg-ink-2/60">
+    <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-line px-5 sm:px-8 lg:grid-cols-4 lg:divide-x">
+      @for (c of cifras; track c.texto; let i = $index) {
+        <div appReveal [revealDelay]="i * 90" class="px-2 py-10 lg:px-8">
+          <dt class="sr-only">{{ c.texto }}</dt>
+          <dd class="font-display text-5xl text-gold-2">{{ c.valor }}</dd>
+          <dd class="mt-2 text-sm leading-snug text-mute">{{ c.texto }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <!-- ============ Cinta de tecnologías ============ -->
+  <div class="relative overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" aria-label="Tecnologías">
+    <div class="cinta flex w-max gap-12 whitespace-nowrap font-display text-2xl italic text-ivory/35">
+      @for (t of tecnologias; track t) { <span>{{ t }}</span><span class="text-gold/50">✦</span> }
+      @for (t of tecnologias; track t) { <span aria-hidden="true">{{ t }}</span><span class="text-gold/50" aria-hidden="true">✦</span> }
+    </div>
+  </div>
+
+  <!-- ============ Proyectos destacados ============ -->
+  <section id="proyectos" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div appReveal class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Proyectos destacados</p>
+      <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Negocios reales, <em class="text-gold-grad">funcionando hoy.</em></h2>
+      <p class="mt-6 text-lg text-mute">No son plantillas: son sistemas hechos a medida, publicados y en uso. Entra y pruébalos.</p>
+    </div>
+
+    <div class="mt-20 space-y-32">
+      @for (p of destacados; track p.id; let i = $index; let par = $even) {
+        <article appReveal class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Imagen -->
+          <div class="relative lg:col-span-7" [class.lg:order-2]="!par">
+            <a [href]="p.demo" target="_blank" rel="noopener" class="group borde-oro block overflow-hidden rounded-2xl bg-ink-3 shadow-2xl shadow-black/50"
+               [attr.aria-label]="'Abrir ' + p.nombre + ' en una pestaña nueva'">
+              <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
+                <span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span>
+                <span class="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 text-[11px] text-mute">{{ p.demo?.replace('https://', '') }}</span>
+              </div>
+              <div class="overflow-hidden">
+                <img [src]="p.img" [alt]="p.alt" width="1440" height="900" loading="lazy"
+                     class="block w-full transition duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+              </div>
+            </a>
+            <div class="absolute -bottom-8 w-[26%] overflow-hidden rounded-[1.4rem] border-[5px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/70"
+                 [class]="par ? '-right-3 sm:-right-6' : '-left-3 sm:-left-6'" aria-hidden="true">
+              <img [src]="p.imgMovil" alt="" width="780" height="1688" loading="lazy" class="block w-full rounded-[1rem]" />
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="lg:col-span-5" [class.lg:order-1]="!par">
+            <div class="flex items-baseline gap-4 text-sm text-mute">
+              <span class="font-display text-4xl italic text-gold/70">0{{ i + 1 }}</span>
+              <span class="uppercase tracking-[0.2em]">{{ p.categoria }}</span>
+            </div>
+            <h3 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">{{ p.nombre }}</h3>
+            <p class="mt-5 leading-relaxed text-mute">{{ p.resumen }}</p>
+            <ul class="mt-6 space-y-3">
+              @for (pt of p.puntos; track pt) {
+                <li class="flex gap-3 text-[0.95rem] leading-relaxed text-ivory/85">
+                  <span class="mt-[0.7em] h-px w-4 shrink-0 bg-gold"></span>{{ pt }}
+                </li>
+              }
+            </ul>
+            <ul class="mt-7 flex flex-wrap gap-2" aria-label="Tecnologías">
+              @for (s of p.stack; track s) {
+                <li class="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-mute">{{ s }}</li>
+              }
+            </ul>
+            @if (p.demo) {
+              <a [href]="p.demo" target="_blank" rel="noopener"
+                 class="group mt-9 inline-flex items-center gap-2 border-b border-gold/40 pb-1 font-medium text-gold-2 transition hover:border-gold">
+                Ver en vivo
+                <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ Más proyectos ============ -->
+  <section class="border-t border-line bg-ink-2/40">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
+      <div appReveal class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Más trabajo</p>
+          <h2 class="mt-5 font-display text-4xl sm:text-5xl">Código abierto y otros proyectos</h2>
+        </div>
+        <a [href]="perfil.github" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-mute transition hover:text-gold-2">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          github.com/alexandrolc-dev
+        </a>
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        @for (o of otros; track o.nombre; let i = $index) {
+          <article appReveal [revealDelay]="(i % 3) * 120"
+                   class="borde-oro group flex flex-col overflow-hidden rounded-2xl bg-ink-3/70 transition duration-500 hover:-translate-y-1 hover:bg-ink-3"
+                   [class]="o.img ? 'md:col-span-2 lg:col-span-3 lg:flex-row' : ''">
+            @if (o.img) {
+              <div class="aspect-[16/9] overflow-hidden border-b border-line lg:aspect-auto lg:w-3/5 lg:shrink-0 lg:border-b-0 lg:border-r">
+                <img [src]="o.img" [alt]="'Captura de ' + o.nombre" width="1440" height="900" loading="lazy"
+                     class="size-full object-cover object-top opacity-85 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+              </div>
+            }
+            <div class="flex flex-1 flex-col p-7 sm:p-8">
+              <p class="text-xs uppercase tracking-[0.2em] text-mute">{{ o.anio }}</p>
+              <h3 class="mt-3 font-display text-3xl leading-tight">{{ o.nombre }}</h3>
+              <p class="mt-4 flex-1 leading-relaxed text-mute">{{ o.descripcion }}</p>
+              <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tecnologías">
+                @for (s of o.stack; track s) {
+                  <li class="rounded-full border border-line px-3 py-1 text-xs text-mute">{{ s }}</li>
+                }
+              </ul>
+              <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
+                @for (r of o.repos; track r.url) {
+                  <a [href]="r.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gold-2/90 transition hover:text-gold-2">
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                    {{ r.nombre }}
+                  </a>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Servicios ============ -->
+  <section id="servicios" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div appReveal class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Servicios</p>
+      <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Lo que puedo hacer <em class="text-gold-grad">por tu negocio</em></h2>
+      <p class="mt-6 text-lg text-mute">Desde una web que te presente con elegancia hasta el sistema que organiza tu día a día.</p>
+    </div>
+    <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @for (s of servicios; track s.titulo; let i = $index) {
+        <div appReveal [revealDelay]="i * 100" class="borde-oro group rounded-2xl bg-gradient-to-b from-white/[0.04] to-transparent p-7 transition duration-500 hover:-translate-y-1">
+          <div class="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold-2 transition group-hover:bg-gold group-hover:text-ink">
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              @switch (s.icono) {
+                @case ('web') { <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/> }
+                @case ('tienda') { <path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/> }
+                @case ('panel') { <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/> }
+                @default { <path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18H7Z"/><path d="m9.5 13.5 2 2 3.5-4"/> }
+              }
+            </svg>
+          </div>
+          <h3 class="mt-6 text-lg font-semibold">{{ s.titulo }}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mute">{{ s.texto }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ Experiencia y stack ============ -->
+  <section id="experiencia" class="border-y border-line bg-ink-2/40">
+    <div class="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div appReveal>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Trayectoria</p>
+          <h2 class="mt-5 font-display text-5xl leading-tight">Experiencia</h2>
+        </div>
+        <ol class="mt-12 border-l border-line">
+          @for (x of experiencia; track x.rol + x.lugar; let i = $index) {
+            <li appReveal [revealDelay]="i * 80" class="relative pb-11 pl-8 last:pb-0">
+              <span class="absolute -left-[5px] top-2 size-[9px] rounded-full border border-gold bg-ink" [class.bg-gold]="i < 2"></span>
+              <p class="text-xs uppercase tracking-[0.2em] text-gold/80">{{ x.periodo }}</p>
+              <h3 class="mt-2 text-xl font-semibold">{{ x.rol }}</h3>
+              <p class="mt-1 font-display text-lg italic text-ivory/70">{{ x.lugar }}</p>
+              <p class="mt-3 max-w-xl leading-relaxed text-mute">{{ x.texto }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div appReveal class="borde-oro sticky top-24 rounded-2xl bg-ink-3/70 p-8">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Herramientas</p>
+          <h3 class="mt-4 font-display text-3xl">Con qué trabajo</h3>
+          <dl class="mt-8 space-y-6">
+            @for (g of stack; track g.grupo) {
+              <div class="border-t border-line pt-5 first:border-0 first:pt-0">
+                <dt class="text-sm font-semibold text-ivory">{{ g.grupo }}</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-mute">{{ g.items }}</dd>
+              </div>
+            }
+          </dl>
+          <a [href]="perfil.cv" download class="group mt-9 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 text-sm font-medium text-gold-2 transition hover:bg-gold hover:text-ink">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+            Descargar CV (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Proceso ============ -->
+  <section id="proceso" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div appReveal class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Cómo trabajo</p>
+      <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Simple, claro <em class="text-gold-grad">y sin sorpresas.</em></h2>
+    </div>
+    <ol class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      @for (p of proceso; track p.paso; let i = $index) {
+        <li appReveal [revealDelay]="i * 110" class="group bg-ink p-8 transition hover:bg-ink-2">
+          <p class="font-display text-6xl italic text-gold/30 transition group-hover:text-gold/70">{{ p.paso }}</p>
+          <h3 class="mt-6 text-lg font-semibold">{{ p.titulo }}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-mute">{{ p.texto }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- ============ Contacto ============ -->
+  <section id="contacto" class="relative overflow-hidden border-t border-line">
+    <div aria-hidden="true" class="halo pointer-events-none absolute -bottom-60 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-gold/15 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-5xl px-5 py-28 text-center sm:px-8 sm:py-40">
+      <h2 appReveal class="font-display text-[clamp(2.8rem,7vw,5.5rem)] leading-[1.02]">
+        ¿Tienes una idea?<br /><em class="text-gold-grad">Hagámosla realidad.</em>
+      </h2>
+      <p appReveal [revealDelay]="100" class="mx-auto mt-7 max-w-xl text-lg text-mute">
+        Cuéntame qué necesitas y te respondo con una propuesta clara. La primera conversación no tiene ningún costo.
+      </p>
+      <div appReveal [revealDelay]="200" class="mt-12 flex flex-wrap items-center justify-center gap-4">
+        <a [href]="perfil.whatsappUrl" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-lg font-semibold text-ink shadow-[0_10px_50px_-10px] shadow-gold/70 transition hover:-translate-y-0.5 hover:bg-gold-2">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4 11.8 11.8 0 0 0 8.3-20.1Z"/></svg>
+          WhatsApp {{ perfil.whatsapp }}
+        </a>
+        <a [href]="'mailto:' + perfil.email + '?subject=Proyecto%20web'"
+           class="inline-flex items-center gap-3 rounded-full border border-line px-8 py-4 text-lg font-medium transition hover:border-gold/60 hover:text-gold-2">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          {{ perfil.email }}
+        </a>
+      </div>
+      <p appReveal [revealDelay]="280" class="mt-10 text-sm text-mute">{{ perfil.ubicacion }} · Clientes en cualquier país</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Pie ============ -->
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 text-sm text-mute sm:flex-row sm:px-8">
+    <p>© {{ anio }} {{ perfil.nombre }} {{ perfil.apellidos }} · {{ perfil.titulo }}</p>
+    <div class="flex items-center gap-6">
+      <a [href]="perfil.github" target="_blank" rel="noopener" class="transition hover:text-gold-2">GitHub</a>
+      <a [href]="perfil.whatsappUrl" target="_blank" rel="noopener" class="transition hover:text-gold-2">WhatsApp</a>
+      <a [href]="'mailto:' + perfil.email" class="transition hover:text-gold-2">Correo</a>
+      <a [href]="perfil.cv" download class="transition hover:text-gold-2">CV</a>
+    </div>
+  </div>
+</footer>
