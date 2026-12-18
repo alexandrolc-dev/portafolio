@@ -165,36 +165,6 @@ export const SERVICIOS = [
   },
 ];
 
-export const TECNOLOGIAS = [
-  'Angular',
-  'TypeScript',
-  'NestJS',
-  'Node.js',
-  'React',
-  'PostgreSQL',
-  'Tailwind CSS',
-  'Angular Material',
-  'Socket.IO',
-  'GraphQL',
-  'Docker',
-  'GitHub Actions',
-  'AWS Amplify',
-  'DynamoDB',
-  'Vercel',
-  'Playwright',
-  'Elasticsearch',
-  'Grafana',
-  'Vue.js',
-];
-
-export const STACK = [
-  { grupo: 'Frontend', items: 'Angular 16–22 (SSR, Signals, Reactive Forms), React, Vue.js, Angular Material, Tailwind CSS' },
-  { grupo: 'Backend', items: 'NestJS, Node.js, Express, Socket.IO, APIs REST, GraphQL, Drizzle, TypeORM, Zod, JWT' },
-  { grupo: 'Datos', items: 'PostgreSQL (Neon), SQLite, DynamoDB, Elasticsearch' },
-  { grupo: 'Nube y DevOps', items: 'Vercel, AWS (Amplify, AppSync, S3), Docker, GitHub Actions, Git' },
-  { grupo: 'Calidad', items: 'Vitest, Jest, Playwright, seguridad web, SEO' },
-];
-
 export const EXPERIENCIA = [
   {
     periodo: '2026 – hoy',
