@@ -1,6 +1,6 @@
 import { Component, DOCUMENT, afterNextRender, inject, signal } from '@angular/core';
 import { Reveal } from './reveal';
-import { CIFRAS, DESTACADOS, EXPERIENCIA, OTROS, PERFIL, PROCESO, SERVICIOS } from './data';
+import { CIFRAS, DESTACADOS, EXPERIENCIA, HERRAMIENTAS_INFO, OTROS, PERFIL, PROCESO, SERVICIOS } from './data';
 import { GRUPOS_LOGOS } from './logos';
 
 @Component({
@@ -20,6 +20,11 @@ export class App {
   protected readonly experiencia = EXPERIENCIA;
   protected readonly proceso = PROCESO;
   protected readonly grupos = GRUPOS_LOGOS;
+  protected readonly info = HERRAMIENTAS_INFO;
+  /** Las tres tecnologías principales, destacadas arriba. */
+  protected readonly especialidad = ['Angular', 'NestJS', 'PostgreSQL'].map(
+    (n) => GRUPOS_LOGOS.flatMap((g) => g.logos).find((l) => l.nombre === n)!,
+  );
   /** Cinta animada: todas las herramientas con logo. */
   protected readonly cinta = GRUPOS_LOGOS.flatMap((g) => g.logos).filter((l) => l.path);
   protected readonly anio = new Date().getFullYear();

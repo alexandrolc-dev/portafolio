@@ -202,45 +202,70 @@
 
   <!-- ============ Más proyectos ============ -->
   <section class="border-t border-line bg-ink-2/40">
-    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div appReveal class="flex flex-wrap items-end justify-between gap-6">
-        <div>
+        <div class="max-w-2xl">
           <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Más trabajo</p>
-          <h2 class="mt-5 font-display text-4xl sm:text-5xl">Código abierto y otros proyectos</h2>
+          <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Ideas que <em class="text-gold-grad">cobran vida.</em></h2>
+          <p class="mt-6 text-lg text-mute">Proyectos con el código abierto en GitHub: puedes ver exactamente cómo trabajo.</p>
         </div>
-        <a [href]="perfil.github" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-mute transition hover:text-gold-2">
+        <a [href]="perfil.github" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-mute transition hover:border-gold/60 hover:text-gold-2">
           <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-          github.com/alexandrolc-dev
+          Ver todo en GitHub
         </a>
       </div>
 
-      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-16 grid gap-8 lg:grid-cols-2">
         @for (o of otros; track o.nombre; let i = $index) {
-          <article appReveal [revealDelay]="(i % 3) * 120"
-                   class="borde-oro group flex flex-col overflow-hidden rounded-2xl bg-ink-3/70 transition duration-500 hover:-translate-y-1 hover:bg-ink-3"
-                   [class]="o.img ? 'md:col-span-2 lg:col-span-3 lg:flex-row' : ''">
-            @if (o.img) {
-              <div class="aspect-[16/9] overflow-hidden border-b border-line lg:aspect-auto lg:w-3/5 lg:shrink-0 lg:border-b-0 lg:border-r">
-                <img [src]="o.img" [alt]="'Captura de ' + o.nombre" width="1440" height="900" loading="lazy"
-                     class="size-full object-cover object-top opacity-85 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+          <article appReveal [revealDelay]="i * 140" class="borde-oro group flex flex-col rounded-3xl bg-ink-3/60 p-3 transition duration-500 hover:bg-ink-3 sm:p-4">
+            <!-- Maqueta -->
+            <div class="relative rounded-2xl bg-gradient-to-br from-gold/15 via-transparent to-transparent px-5 pt-6 pb-10 sm:px-8 sm:pt-8">
+              <div class="overflow-hidden rounded-xl border border-line bg-ink shadow-2xl shadow-black/40 transition duration-700 group-hover:-translate-y-1">
+                <div class="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5">
+                  <span class="size-2 rounded-full bg-fg/15"></span><span class="size-2 rounded-full bg-fg/15"></span><span class="size-2 rounded-full bg-fg/15"></span>
+                  <span class="ml-2 truncate rounded bg-fg/5 px-2.5 py-0.5 text-[10px] text-mute">{{ o.url }}</span>
+                </div>
+                <div class="aspect-[16/10] overflow-hidden">
+                  <img [src]="o.img" [alt]="o.alt" width="1440" height="900" loading="lazy" class="size-full object-cover object-top transition duration-[1.2s] group-hover:scale-[1.03]" />
+                </div>
               </div>
-            }
-            <div class="flex flex-1 flex-col p-7 sm:p-8">
-              <p class="text-xs uppercase tracking-[0.2em] text-mute">{{ o.anio }}</p>
-              <h3 class="mt-3 font-display text-3xl leading-tight">{{ o.nombre }}</h3>
-              <p class="mt-4 flex-1 leading-relaxed text-mute">{{ o.descripcion }}</p>
-              <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tecnologías">
-                @for (s of o.stack; track s) {
-                  <li class="rounded-full border border-line px-3 py-1 text-xs text-mute">{{ s }}</li>
+              @if (o.extraMovil) {
+                <div class="absolute right-3 -bottom-2 w-[24%] overflow-hidden rounded-[1.2rem] border-[4px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/60 transition duration-700 group-hover:-translate-y-2 group-hover:rotate-2 sm:right-5" aria-hidden="true">
+                  <img [src]="o.imgExtra" alt="" width="780" height="1688" loading="lazy" class="block w-full rounded-[0.9rem]" />
+                </div>
+              } @else {
+                <div class="absolute right-3 -bottom-2 w-[42%] overflow-hidden rounded-lg border-[3px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/60 transition duration-700 group-hover:-translate-y-2 group-hover:rotate-1 sm:right-5" aria-hidden="true">
+                  <img [src]="o.imgExtra" alt="" width="1440" height="900" loading="lazy" class="block aspect-[16/10] w-full rounded object-cover object-top" />
+                </div>
+              }
+            </div>
+
+            <!-- Texto -->
+            <div class="flex flex-1 flex-col px-4 pt-8 pb-5 sm:px-6">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.2em] text-mute">
+                <span class="text-gold">{{ o.categoria }}</span><span>{{ o.anio }}</span>
+              </div>
+              <h3 class="mt-3 font-display text-4xl leading-tight">{{ o.nombre }}</h3>
+              <p class="mt-4 leading-relaxed text-mute">{{ o.descripcion }}</p>
+              <ul class="mt-6 space-y-2.5">
+                @for (pt of o.puntos; track pt) {
+                  <li class="flex gap-3 text-[0.94rem] leading-relaxed text-ivory/85">
+                    <svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ pt }}
+                  </li>
                 }
               </ul>
-              <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
-                @for (r of o.repos; track r.url) {
-                  <a [href]="r.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-gold-2/90 transition hover:text-gold-2">
-                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
-                    {{ r.nombre }}
-                  </a>
-                }
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+                <ul class="flex flex-wrap gap-2" aria-label="Tecnologías">
+                  @for (s of o.stack; track s) {
+                    <li class="rounded-full border border-line bg-fg/[0.03] px-3 py-1 text-xs text-mute">{{ s }}</li>
+                  }
+                </ul>
+                <a [href]="o.repo.url" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 rounded-full bg-fg/[0.06] px-4 py-2 text-sm font-medium text-gold-2 transition hover:bg-gold hover:text-noir">
+                  <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                  Ver código
+                </a>
               </div>
             </div>
           </article>
@@ -280,31 +305,65 @@
   <section id="herramientas" class="relative overflow-hidden border-t border-line bg-ink-2/40">
     <div aria-hidden="true" class="halo pointer-events-none absolute -top-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-[120px]"></div>
     <div class="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <div appReveal class="flex flex-wrap items-end justify-between gap-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Herramientas</p>
-          <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Tecnología <em class="text-gold-grad">probada</em>, de punta a punta.</h2>
-        </div>
-        <p class="max-w-sm text-mute">Las mismas herramientas que usan las grandes empresas, elegidas para que tu proyecto sea rápido, seguro y fácil de mantener.</p>
+      <div appReveal class="mx-auto max-w-3xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Herramientas</p>
+        <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Tecnología <em class="text-gold-grad">de primer nivel</em> para tu proyecto.</h2>
+        <p class="mt-6 text-lg text-mute">Las mismas herramientas que usan las grandes empresas tecnológicas, elegidas para que tu web sea rápida, segura y fácil de hacer crecer.</p>
       </div>
 
-      <div class="mt-16 divide-y divide-line border-y border-line">
+      <!-- Especialidad -->
+      <div appReveal class="borde-oro relative mt-16 overflow-hidden rounded-3xl bg-gradient-to-br from-gold/[0.12] via-ink-3/70 to-ink-3/70 p-8 sm:p-12">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-gold/20 blur-[90px]"></div>
+        <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div class="max-w-xl">
+            <p class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold-2">
+              <svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor" aria-hidden="true"><path d="m12 2 2.6 6.6L21.5 9l-5.3 4.5L18 20.5 12 16.8 6 20.5l1.8-7L2.5 9l6.9-.4L12 2Z"/></svg>
+              Mi especialidad
+            </p>
+            <h3 class="mt-5 font-display text-4xl leading-tight sm:text-5xl">Angular <span class="text-gold">·</span> NestJS <span class="text-gold">·</span> PostgreSQL</h3>
+            <p class="mt-4 leading-relaxed text-mute">El trío con el que construyo casi todos mis proyectos: la pantalla, el servidor y la base de datos, todo en TypeScript. Resultado: sistemas sólidos que se mantienen fáciles de cambiar con los años.</p>
+          </div>
+          <ul class="flex items-center justify-center gap-4 sm:gap-6">
+            @for (l of especialidad; track l.nombre; let last = $last) {
+              <li class="flex items-center gap-4 sm:gap-6">
+                <div class="logo-chip flex flex-col items-center gap-3" [style.--marca]="l.color || null">
+                  <span class="logo-orbe grid size-20 place-items-center rounded-3xl border border-line sm:size-24">
+                    <svg viewBox="0 0 24 24" class="size-10 sm:size-12" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+                  </span>
+                  <span class="text-sm font-medium">{{ l.nombre }}</span>
+                </div>
+                @if (!last) { <span class="mb-8 h-px w-6 bg-gradient-to-r from-gold/0 via-gold to-gold/0 sm:w-10" aria-hidden="true"></span> }
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Grupos -->
+      <div class="mt-6 grid gap-6 lg:grid-cols-6">
         @for (g of grupos; track g.grupo; let gi = $index) {
-          <div appReveal class="grid gap-6 py-9 lg:grid-cols-[14rem_1fr] lg:gap-10">
-            <div class="flex items-baseline gap-3 lg:block">
-              <span class="font-display text-3xl italic text-gold/60">0{{ gi + 1 }}</span>
-              <h3 class="font-display text-2xl lg:mt-2 lg:text-3xl">{{ g.grupo }}</h3>
+          <div appReveal [revealDelay]="(gi % 3) * 100"
+               class="borde-oro group/card relative overflow-hidden rounded-3xl bg-ink-3/60 p-7 transition duration-500 hover:bg-ink-3 sm:p-8"
+               [class]="gi < 2 ? 'lg:col-span-3' : 'lg:col-span-2'">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{{ g.grupo }}</p>
+                <h3 class="mt-3 font-display text-3xl leading-tight">{{ info[g.grupo].titulo }}</h3>
+              </div>
+              <span class="font-display text-4xl italic text-gold/25 transition group-hover/card:text-gold/60">0{{ gi + 1 }}</span>
             </div>
-            <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
-              @for (l of g.logos; track l.nombre; let li = $index) {
-                <li class="logo-tile group borde-oro flex aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-ink-3/70 p-3 text-center transition duration-300 hover:-translate-y-1"
-                    [style.--marca]="l.color || null" [title]="l.nombre">
-                  @if (l.path) {
-                    <svg viewBox="0 0 24 24" class="logo size-8 transition duration-300 group-hover:scale-110 sm:size-9" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
-                  } @else {
-                    <span class="logo grid size-9 place-items-center rounded-lg border border-current text-[11px] font-bold tracking-wider transition duration-300 group-hover:scale-110" aria-hidden="true">{{ l.sigla }}</span>
-                  }
-                  <span class="text-[11px] leading-tight text-mute transition group-hover:text-ivory sm:text-xs">{{ l.nombre }}</span>
+            <p class="mt-2 text-sm leading-relaxed text-mute">{{ info[g.grupo].texto }}</p>
+            <ul class="mt-7 grid gap-x-2 gap-y-5" [class]="gi < 2 ? 'grid-cols-4' : 'grid-cols-3'">
+              @for (l of g.logos; track l.nombre) {
+                <li class="logo-chip group flex flex-col items-center gap-2 text-center" [style.--marca]="l.color || null" [title]="l.nombre">
+                  <span class="logo-orbe grid size-14 place-items-center rounded-2xl border border-line transition duration-300 group-hover:-translate-y-1">
+                    @if (l.path) {
+                      <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+                    } @else {
+                      <span class="text-[11px] font-bold tracking-wider" aria-hidden="true">{{ l.sigla }}</span>
+                    }
+                  </span>
+                  <span class="text-[11px] leading-tight text-mute transition group-hover:text-ivory">{{ l.nombre }}</span>
                 </li>
               }
             </ul>

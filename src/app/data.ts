@@ -96,51 +96,72 @@ export const DESTACADOS: Destacado[] = [
 
 export interface Proyecto {
   anio: string;
+  categoria: string;
   nombre: string;
   descripcion: string;
+  puntos: string[];
   stack: string[];
-  repos: { nombre: string; url: string }[];
-  img?: string;
+  repo: { nombre: string; url: string };
+  url: string;
+  img: string;
+  imgExtra: string;
+  /** true: la imagen extra es de móvil (marco de teléfono); false: otra pantalla. */
+  extraMovil: boolean;
+  alt: string;
 }
 
 export const OTROS: Proyecto[] = [
   {
     anio: '2026',
-    nombre: 'Sitio institucional IPVCE Vladimir Ilich Lenin',
-    descripcion:
-      'Web institucional con portada en carrusel, historia de la escuela, galería con visor y diseño responsivo; además, plataforma de inscripción a un maratón con formularios reactivos.',
-    stack: ['Angular', 'Angular Material', 'Reactive Forms', 'SCSS'],
-    repos: [{ nombre: 'IPVC-Lenin', url: 'https://github.com/alexandrolc-dev/IPVC-Lenin' }],
-    img: '/img/proyectos/ipvc-hero.jpg',
-  },
-  {
-    anio: '2025 – 2026',
-    nombre: 'Gestión de eventos para videovigilancia (tesis)',
-    descripcion:
-      'Servicios que transforman los eventos y logs de las cámaras en datos legibles, los indexan en Elasticsearch y los muestran en tableros de Grafana. Todo levantado con Docker Compose.',
-    stack: ['NestJS', 'Elasticsearch', 'Grafana', 'Vue.js', 'SQLite', 'Docker Compose'],
-    repos: [
-      { nombre: 'logs-service', url: 'https://github.com/alexandrolc-dev/logs-service' },
-      { nombre: 'log-transformer', url: 'https://github.com/alexandrolc-dev/log-transformer' },
-    ],
-  },
-  {
-    anio: '2026',
+    categoria: 'Aplicación en tiempo real',
     nombre: 'Chat en tiempo real',
     descripcion:
-      'Chat hecho desde cero: se entra solo con un nombre, mensajes guardados, indicador de «escribiendo…» y lista de usuarios en línea.',
+      'Mensajería instantánea construida desde cero, al estilo de Slack o WhatsApp Web: los mensajes aparecen al momento en todas las pantallas, sin recargar. Es la misma base que sirve para un chat de soporte en tu web, la comunicación interna de un equipo o una comunidad de clientes.',
+    puntos: [
+      'Entrar solo con un nombre: sin registro, sin contraseñas, sin correo.',
+      'Canal general y mensajes privados uno a uno, con avisos de mensajes sin leer.',
+      'Usuarios en línea y el aviso de «escribiendo…» en vivo.',
+      'Editar y borrar mensajes; el historial queda guardado aunque cierres la página.',
+      'Modo claro y oscuro, y diseño adaptado al móvil.',
+    ],
     stack: ['React 19', 'Vite', 'Node.js', 'Express', 'Socket.IO', 'SQLite'],
-    repos: [{ nombre: 'chat-de-prueba', url: 'https://github.com/alexandrolc-dev/chat-de-prueba' }],
+    repo: { nombre: 'chat-de-prueba', url: 'https://github.com/alexandrolc-dev/chat-de-prueba' },
+    url: 'chat en vivo · React + Socket.IO',
+    img: '/img/proyectos/chat.jpg',
+    imgExtra: '/img/proyectos/chat-movil.jpg',
+    extraMovil: true,
+    alt: 'Conversación en el chat en tiempo real, con usuarios en línea y el aviso de escribiendo',
   },
   {
     anio: '2026',
-    nombre: 'Pedidos para restaurante · arquitectura hexagonal',
+    categoria: 'Web institucional',
+    nombre: 'IPVCE Vladimir Ilich Lenin',
     descripcion:
-      'Backend con puertos y adaptadores que separan la lógica del negocio de la base de datos y del framework: fácil de probar y de cambiar.',
-    stack: ['NestJS', 'TypeScript', 'Arquitectura hexagonal'],
-    repos: [{ nombre: 'gestion-pedidos', url: 'https://github.com/alexandrolc-dev/gestion-pedidos' }],
+      'Sitio institucional para el IPVCE Vladimir Ilich Lenin, la escuela preuniversitaria de ciencias exactas de La Habana, con identidad visual propia en cada sección. Incluye además una plataforma de inscripción a un maratón con formularios que validan los datos mientras se escriben.',
+    puntos: [
+      'Portada en carrusel a pantalla completa con accesos directos a cada sección.',
+      'Historia de la escuela con texto e imágenes, y galería con visor y zoom.',
+      'Formularios reactivos con validaciones personalizadas para inscripción y contacto.',
+      'Diseño responsivo para móvil, tableta y escritorio.',
+    ],
+    stack: ['Angular', 'Angular Material', 'Reactive Forms', 'SCSS'],
+    repo: { nombre: 'IPVC-Lenin', url: 'https://github.com/alexandrolc-dev/IPVC-Lenin' },
+    url: 'ipvce-lenin · sitio institucional',
+    img: '/img/proyectos/ipvc-hero.jpg',
+    imgExtra: '/img/proyectos/ipvc-galeria.jpg',
+    extraMovil: false,
+    alt: 'Portada del sitio del IPVCE Vladimir Ilich Lenin',
   },
 ];
+
+/** Grupos de herramientas: qué gana el cliente con cada uno. */
+export const HERRAMIENTAS_INFO: Record<string, { titulo: string; texto: string }> = {
+  Frontend: { titulo: 'Lo que ven tus clientes', texto: 'Interfaces bonitas, rápidas y cómodas en cualquier pantalla.' },
+  Backend: { titulo: 'El motor de tu negocio', texto: 'Servidores seguros que guardan pedidos, ventas y usuarios.' },
+  'Bases de datos': { titulo: 'Tus datos, a salvo', texto: 'Información ordenada, con copias de seguridad y búsquedas al instante.' },
+  'Nube y DevOps': { titulo: 'Siempre en línea', texto: 'Publicación en la nube, dominios y actualizaciones sin cortes.' },
+  'Calidad y diseño': { titulo: 'Cuidado al detalle', texto: 'Diseño previo y pruebas automáticas para que nada falle.' },
+};
 
 export const SERVICIOS = [
   {
