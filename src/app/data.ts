@@ -15,10 +15,10 @@ export const PERFIL = {
 };
 
 export const CIFRAS = [
-  { valor: '3', texto: 'sistemas en producción para negocios reales' },
+  { valor: '5', texto: 'plataformas en producción para negocios reales' },
   { valor: '+3', texto: 'años creando aplicaciones web' },
   { valor: '130+', texto: 'pruebas automáticas en un solo proyecto' },
-  { valor: '2', texto: 'países con clientes: Cuba y México' },
+  { valor: '3', texto: 'países con clientes: Cuba, México y República Dominicana' },
 ];
 
 export interface Destacado {
@@ -56,6 +56,45 @@ export const DESTACADOS: Destacado[] = [
     alt: 'Portada de la web de MOVILEXXX, taller de reparación de iPhone',
   },
   {
+    id: 'espacios',
+    anio: '2025 – 2026',
+    categoria: 'Plataforma inmobiliaria · República Dominicana',
+    nombre: 'Espacios RD',
+    resumen:
+      'Portal de bienes raíces para un cliente dominicano: los visitantes buscan casas, villas y apartamentos en venta o renta en los mejores destinos del país, y los agentes publican y gestionan sus propiedades desde su propio panel.',
+    puntos: [
+      'Buscador por tipo, características, precio y ubicación (provincia, municipio, barrio y sector).',
+      'Portada con carrusel de fotos que el administrador cambia sin tocar código.',
+      'Panel para agentes: publicar propiedades, ordenar fotos arrastrándolas y redactar descripciones con formato.',
+      'Panel de administración con moderación de anuncios, verificación de agentes, tipos, características y apariencia.',
+      'Contrato de corretaje que se genera en PDF y sección jurídica editable.',
+    ],
+    stack: ['React 19', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Docker'],
+    demo: 'https://espaciosrd.com',
+    img: '/img/proyectos/espacios.jpg',
+    imgMovil: '/img/proyectos/espacios-movil.jpg',
+    alt: 'Portada de Espacios RD con el buscador de propiedades sobre la foto de una villa',
+  },
+  {
+    id: 'branak',
+    anio: '2026 – hoy',
+    categoria: 'Plataforma educativa en tiempo real',
+    nombre: 'Branak',
+    resumen:
+      'Plataforma de clases de idiomas en línea para profesionales y empresas, con reservas y aula virtual. Formo parte del equipo que la desarrolla: integré un libro digital con una pizarra colaborativa donde profesor y alumno trabajan a la vez, en vivo.',
+    puntos: [
+      'Libro digital y pizarra unidos en un solo espacio: se pasa de uno a otro con un clic.',
+      'Dibujos y cambios de página sincronizados al instante entre todos los de la clase (Socket.IO).',
+      'Clase en pantalla completa con las herramientas siempre a mano, sin distracciones.',
+      'Cada rama genera su propio entorno de pruebas en AWS Amplify antes de pasar a producción.',
+    ],
+    stack: ['React', 'Node.js', 'Express', 'Socket.IO', 'AWS Amplify', 'AppSync / GraphQL', 'DynamoDB', 'S3'],
+    demo: 'https://www.branak.com',
+    img: '/img/proyectos/branak.jpg',
+    imgMovil: '/img/proyectos/branak-movil.jpg',
+    alt: 'Portada de Branak, clases de idiomas para profesionales',
+  },
+  {
     id: 'ninas',
     anio: '2026',
     categoria: 'Tienda en línea + panel de negocio',
@@ -84,7 +123,7 @@ export const DESTACADOS: Destacado[] = [
     puntos: [
       'Currículum, servicios, experiencias, reseñas y preguntas del público.',
       'Comentarios sin registro y con moderación desde un panel privado.',
-      'Diseño cálido a la medida de la marca personal, rápido y optimizado para Google.',
+      'Diseño cálido pensado para su marca personal, rápido y optimizado para Google.',
     ],
     stack: ['Angular 22 SSR', 'Material 3', 'Tailwind', 'NestJS', 'PostgreSQL', 'Vercel'],
     demo: 'https://yanire-logopeda.vercel.app',
@@ -176,7 +215,7 @@ export const SERVICIOS = [
   },
   {
     icono: 'panel',
-    titulo: 'Sistemas de gestión a medida',
+    titulo: 'Sistemas de gestión completos',
     texto: 'Inventario, caja, punto de venta, órdenes de trabajo, clientes y reportes, pensados para cómo trabaja tu negocio.',
   },
   {
@@ -190,7 +229,7 @@ export const EXPERIENCIA = [
   {
     periodo: '2026 – hoy',
     rol: 'Desarrollador Full Stack independiente',
-    lugar: 'Clientes en Cuba y México',
+    lugar: 'Clientes en Cuba, México y República Dominicana',
     texto: 'Diseño, desarrollo, publicación y mantenimiento de webs y sistemas para negocios.',
   },
   {

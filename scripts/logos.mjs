@@ -11,6 +11,9 @@ const GRUPOS = {
   'Calidad y diseño': [['Vitest', 'vitest'], ['Jest', 'jest'], ['Playwright', 'playwright'], ['Grafana', 'grafana'], ['Postman', 'postman'], ['Figma', 'figma']],
 };
 
+// Colores que se prefieren al oficial de simple-icons (Angular: su rojo clásico, más reconocible).
+const COLOR = { angular: '#DD0031' };
+
 const SIN_LOGO = { amazondynamodb: ['DDB', '#4053D6'], awsamplify: ['AWS', '#FF9900'], playwright: ['PW', '#2EAD33'] };
 
 const porSlug = new Map(Object.values(si).filter((i) => i && i.slug).map((i) => [i.slug, i]));
@@ -34,7 +37,7 @@ for (const [grupo, items] of Object.entries(GRUPOS)) {
     }
     const l = luz(i.hex);
     // Colores muy oscuros o muy claros no se ven en uno de los modos: se usa el color del texto.
-    logos.push({ nombre, path: i.path, color: l < 0.04 || l > 0.85 ? '' : '#' + i.hex });
+    logos.push({ nombre, path: i.path, color: COLOR[slug] ?? (l < 0.04 || l > 0.85 ? '' : '#' + i.hex) });
   }
   salida.push({ grupo, logos });
 }

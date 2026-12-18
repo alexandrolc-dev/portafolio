@@ -66,7 +66,7 @@
           </span>
         </div>
         <h1 class="rise mt-7 font-display text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.98] tracking-tight" style="animation-delay:.08s">
-          Webs y sistemas <em class="text-gold-grad pr-1">a medida</em> que hacen crecer tu negocio.
+          Webs y sistemas <em class="text-gold-grad pr-1">completos</em> que hacen crecer tu negocio.
         </h1>
         <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-mute" style="animation-delay:.18s">
           Soy <strong class="font-medium text-ivory">Manuel Alexandro Legra</strong>, desarrollador full stack. Diseño, programo y publico
@@ -101,8 +101,8 @@
           <img src="/img/proyectos/ninas-movil.jpg" alt="" width="780" height="1688" class="block w-full rounded-[1.1rem]" />
         </div>
         <div class="absolute -top-6 -right-3 rounded-2xl border border-line bg-ink-2/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-6">
-          <p class="font-display text-3xl leading-none text-gold-2">3</p>
-          <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-mute">sistemas en producción</p>
+          <p class="font-display text-3xl leading-none text-gold-2">5</p>
+          <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-mute">plataformas en producción</p>
         </div>
       </div>
     </div>
@@ -123,12 +123,12 @@
 
   <!-- ============ Cinta de tecnologías ============ -->
   <div class="relative overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" aria-label="Tecnologías">
-    <ul class="cinta flex w-max items-center gap-14 whitespace-nowrap font-display text-2xl italic text-ivory/45">
+    <ul class="cinta flex w-max items-center gap-14 whitespace-nowrap font-display text-2xl italic text-ivory/70">
       @for (vuelta of [0, 1]; track vuelta) {
         @for (l of cinta; track l.nombre) {
           <li class="flex items-center gap-3" [attr.aria-hidden]="vuelta === 1 ? 'true' : null">
             @if (l.path) {
-              <svg viewBox="0 0 24 24" class="size-6 opacity-80" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+              <svg viewBox="0 0 24 24" class="size-7 drop-shadow-[0_0_12px_currentColor]" [style.color]="l.color || null" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
             }
             {{ l.nombre }}
           </li>
@@ -142,7 +142,7 @@
     <div appReveal class="max-w-3xl">
       <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Proyectos destacados</p>
       <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">Negocios reales, <em class="text-gold-grad">funcionando hoy.</em></h2>
-      <p class="mt-6 text-lg text-mute">No son plantillas: son sistemas hechos a medida, publicados y en uso. Entra y pruébalos.</p>
+      <p class="mt-6 text-lg text-mute">No son plantillas: son sistemas completos, hechos para cada cliente, publicados y en uso. Entra y pruébalos.</p>
     </div>
 
     <div class="mt-20 space-y-32">
