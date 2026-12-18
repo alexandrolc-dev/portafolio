@@ -1,48 +1,47 @@
-import { Component, DOCUMENT, afterNextRender, inject, signal } from '@angular/core';
-import { Reveal } from './reveal';
-import { CIFRAS, DESTACADOS, EXPERIENCIA, HERRAMIENTAS_INFO, OTROS, PERFIL, PROCESO, SERVICIOS } from './data';
-import { GRUPOS_LOGOS } from './logos';
+import { Component, DOCUMENT, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { PERFIL } from './contenido';
+import { Formulario, ICONO_WA } from './formulario';
+import { Idioma } from './idioma';
+import { Visor } from './visor';
 
 @Component({
-  imports: [Reveal],
+  imports: [RouterOutlet, RouterLink, Formulario, Visor],
   selector: 'app-root',
   templateUrl: './app.html',
-  host: { class: 'grano block' },
+  host: {
+    class: 'grano block',
+    '(window:scroll)': 'alDesplazar()',
+    '(window:pointermove)': 'moverBrillo($event)',
+    '(document:keydown.escape)': 'panelAbierto.set(false)',
+  },
 })
 export class App {
   private readonly doc = inject(DOCUMENT);
-
+  protected readonly idioma = inject(Idioma);
+  protected readonly ui = computed(() => this.idioma.t().ui);
   protected readonly perfil = PERFIL;
-  protected readonly cifras = CIFRAS;
-  protected readonly destacados = DESTACADOS;
-  protected readonly otros = OTROS;
-  protected readonly servicios = SERVICIOS;
-  protected readonly experiencia = EXPERIENCIA;
-  protected readonly proceso = PROCESO;
-  protected readonly grupos = GRUPOS_LOGOS;
-  protected readonly info = HERRAMIENTAS_INFO;
-  /** Las tres tecnologías principales, destacadas arriba. */
-  protected readonly especialidad = ['Angular', 'NestJS', 'PostgreSQL'].map(
-    (n) => GRUPOS_LOGOS.flatMap((g) => g.logos).find((l) => l.nombre === n)!,
-  );
-  /** Cinta animada: todas las herramientas con logo. */
-  protected readonly cinta = GRUPOS_LOGOS.flatMap((g) => g.logos).filter((l) => l.path);
+  protected readonly iconoWa = ICONO_WA;
   protected readonly anio = new Date().getFullYear();
 
   protected readonly menuAbierto = signal(false);
   /** Modo claro activo (por defecto, oscuro). El script de index.html lo aplica antes de pintar. */
   protected readonly claro = signal(false);
+  /** Botón flotante de WhatsApp: aparece al bajar un poco. */
+  protected readonly flotanteVisible = signal(false);
+  protected readonly panelAbierto = signal(false);
 
-  protected readonly enlaces = [
-    { href: '#proyectos', texto: 'Proyectos' },
-    { href: '#servicios', texto: 'Servicios' },
-    { href: '#herramientas', texto: 'Herramientas' },
-    { href: '#experiencia', texto: 'Experiencia' },
-    { href: '#proceso', texto: 'Cómo trabajo' },
-  ];
+  private brillo?: HTMLElement | null;
+  private raf = 0;
 
   constructor() {
-    afterNextRender(() => this.claro.set(this.doc.documentElement.classList.contains('claro')));
+    inject(ViewportScroller).setOffset([0, 72]);
+    afterNextRender(() => {
+      this.claro.set(this.doc.documentElement.classList.contains('claro'));
+      this.brillo = this.doc.getElementById('brillo-cursor');
+      this.alDesplazar();
+    });
   }
 
   protected cambiarTema(): void {
@@ -54,5 +53,19 @@ export class App {
     } catch {
       /* navegación privada: no se recuerda */
     }
+  }
+
+  protected alDesplazar(): void {
+    this.flotanteVisible.set(scrollY > 520);
+  }
+
+  /** Brillo dorado que sigue al cursor (solo con ratón). */
+  protected moverBrillo(e: PointerEvent): void {
+    if (e.pointerType !== 'mouse' || !this.brillo) return;
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(() => {
+      this.brillo!.style.transform = `translate3d(${e.clientX - 300}px, ${e.clientY - 300}px, 0)`;
+      this.brillo!.classList.add('visible');
+    });
   }
 }

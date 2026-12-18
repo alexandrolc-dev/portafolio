@@ -1,0 +1,501 @@
+<!-- ============ Portada ============ -->
+<section id="inicio" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:min-h-svh lg:pb-28">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="halo absolute -top-40 left-1/2 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-gold/15 blur-[120px]"></div>
+    <div class="halo absolute top-1/3 -right-40 h-[28rem] w-[28rem] rounded-full bg-amber-700/10 blur-[110px]" style="animation-delay:-6s"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,var(--c-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--c-grid)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <div class="rise inline-flex items-center gap-3 rounded-full border border-line bg-fg/[0.03] py-1.5 pl-1.5 pr-5">
+        <span class="relative shrink-0">
+          <img src="/img/manuel.webp" alt="Manuel Alexandro" width="44" height="44" class="size-11 rounded-full object-cover ring-2 ring-gold/60" />
+          <span class="absolute -right-0.5 -bottom-0.5 flex size-3.5 rounded-full border-2 border-ink bg-emerald-400"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span></span>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm font-medium text-ivory">Manuel Alexandro Legra</span>
+          <span class="block text-xs text-mute">{{ ui().disponible }}</span>
+        </span>
+      </div>
+      <h1 class="rise mt-7 font-display text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.98] tracking-tight" style="animation-delay:.08s">
+        <span class="rotador">
+          @for (r of ui().rota; track $index; let i = $index) {
+            <span class="rotador-item" [class.activo]="i === palabra()" [attr.aria-hidden]="i === palabra() ? null : 'true'">
+              @if (ui().oroPrimero) {
+                <em class="text-gold-grad pr-1">{{ r.b }}</em> {{ r.a }}
+              } @else {
+                {{ r.a }} <em class="text-gold-grad pr-1">{{ r.b }}</em>
+              }
+            </span>
+          }
+        </span>
+        {{ ui().heroFin }}
+      </h1>
+      <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-mute" style="animation-delay:.18s">
+        {{ ui().heroIntro1 }} <strong class="font-medium text-ivory">Manuel Alexandro Legra</strong>{{ ui().heroIntro2 }}
+      </p>
+      <div class="rise mt-10 flex flex-wrap items-center gap-4" style="animation-delay:.28s">
+        <a [href]="idioma.waUrl()" target="_blank" rel="noopener"
+           class="group inline-flex items-center gap-3 rounded-full bg-gold px-7 py-3.5 font-semibold text-noir shadow-[0_10px_40px_-10px] shadow-gold/70 transition hover:-translate-y-0.5 hover:brightness-110">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path [attr.d]="iconoWa"/></svg>
+          {{ ui().presupuesto }}
+        </a>
+        <a [routerLink]="idioma.inicio()" fragment="proyectos" class="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-medium text-ivory transition hover:border-gold/60 hover:text-gold-2">
+          {{ ui().verProyectos }}
+          <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <p class="rise mt-10 text-sm text-mute/80" style="animation-delay:.38s">
+        Angular · NestJS · PostgreSQL · React · AWS · Vercel
+      </p>
+    </div>
+
+    <!-- Composición de capturas (se inclina con el ratón) -->
+    <div class="rise relative mx-auto w-full max-w-xl lg:max-w-none" style="animation-delay:.3s" aria-hidden="true">
+      <div appInclinar="9" class="relative">
+        <div class="borde-oro relative rotate-[-2deg] overflow-hidden rounded-2xl bg-ink-3 shadow-2xl shadow-black/60">
+          <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
+            <span class="size-2.5 rounded-full bg-fg/15"></span><span class="size-2.5 rounded-full bg-fg/15"></span><span class="size-2.5 rounded-full bg-fg/15"></span>
+            <span class="ml-3 truncate rounded-md bg-fg/5 px-3 py-0.5 text-[11px] text-mute">movilexxx-one.vercel.app</span>
+          </div>
+          <img src="/img/proyectos/paneles/movilexxx-pos.webp" alt="" width="1440" height="900" class="block w-full" fetchpriority="high" />
+          <div class="brillo-vidrio" aria-hidden="true"></div>
+        </div>
+        <div class="profundo borde-oro absolute -bottom-10 -left-4 w-[34%] rotate-[4deg] overflow-hidden rounded-[1.6rem] border-[6px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/70 sm:-left-10">
+          <img src="/img/proyectos/ninas-movil.webp" alt="" width="780" height="1688" class="block w-full rounded-[1.1rem]" />
+        </div>
+        <div class="profundo absolute -top-6 -right-3 rounded-2xl border border-line bg-ink-2/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-6">
+          <p class="font-display text-3xl leading-none text-gold-2">5</p>
+          <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-mute">{{ ui().enProduccion }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Cifras ============ -->
+<section class="border-y border-line bg-ink-2/60">
+  <dl class="mx-auto grid max-w-7xl grid-cols-2 divide-line px-5 sm:px-8 lg:grid-cols-4 lg:divide-x">
+    @for (c of t().cifras; track $index; let i = $index) {
+      <div appReveal [revealDelay]="i * 90" class="px-2 py-10 lg:px-8">
+        <dt class="sr-only">{{ c.texto }}</dt>
+        <dd class="font-display text-5xl text-gold-2"><app-contador [valor]="c.valor" /></dd>
+        <dd class="mt-2 text-sm leading-snug text-mute">{{ c.texto }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<!-- ============ Cinta de tecnologías ============ -->
+<div class="relative overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" aria-hidden="true">
+  <ul class="cinta flex w-max items-center gap-14 whitespace-nowrap font-display text-2xl italic text-ivory/70">
+    @for (vuelta of [0, 1]; track vuelta) {
+      @for (l of cinta; track l.nombre) {
+        <li class="flex items-center gap-3">
+          <svg viewBox="0 0 24 24" class="size-7 drop-shadow-[0_0_12px_currentColor]" [style.color]="l.color || null" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+          {{ l.nombre }}
+        </li>
+      }
+    }
+  </ul>
+</div>
+
+<!-- ============ Proyectos destacados ============ -->
+<section id="proyectos" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+  <div appReveal class="max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().proyEyebrow }}</p>
+    <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">{{ ui().proyH2a }} <em class="text-gold-grad">{{ ui().proyH2b }}</em></h2>
+    <p class="mt-6 text-lg text-mute">{{ ui().proyTexto }}</p>
+  </div>
+
+  <div class="mt-20 space-y-32">
+    @for (p of t().destacados; track p.id; let i = $index; let par = $even) {
+      <article appReveal class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <!-- Imagen: abre la galería -->
+        <div class="relative lg:col-span-7" [class.lg:order-2]="!par">
+          <div appInclinar="4">
+            <button type="button" (click)="galeria.abrir(p.galeria)"
+                    class="group borde-oro relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-ink-3 text-left shadow-2xl shadow-black/50"
+                    [attr.aria-label]="ui().abrirGaleria + ' ' + p.nombre">
+              <div class="flex items-center gap-1.5 border-b border-line px-4 py-3">
+                <span class="size-2.5 rounded-full bg-fg/15"></span><span class="size-2.5 rounded-full bg-fg/15"></span><span class="size-2.5 rounded-full bg-fg/15"></span>
+                <span class="ml-3 truncate rounded-md bg-fg/5 px-3 py-0.5 text-[11px] text-mute">{{ p.demo?.replace('https://', '') }}</span>
+              </div>
+              <div class="overflow-hidden">
+                <img [src]="p.img" [alt]="p.alt" width="1440" height="900" loading="lazy"
+                     class="block w-full transition duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+              </div>
+              <span class="absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-medium text-white opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg>
+                {{ ui().verCapturas }} · {{ p.galeria.length }}
+              </span>
+              <div class="brillo-vidrio" aria-hidden="true"></div>
+            </button>
+            <div class="profundo absolute -bottom-8 w-[26%] overflow-hidden rounded-[1.4rem] border-[5px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/70"
+                 [class]="par ? '-right-3 sm:-right-6' : '-left-3 sm:-left-6'" aria-hidden="true">
+              <img [src]="p.imgMovil" alt="" width="780" height="1688" loading="lazy" class="block w-full rounded-[1rem]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="lg:col-span-5" [class.lg:order-1]="!par">
+          <div class="flex items-baseline gap-4 text-sm text-mute">
+            <span class="font-display text-4xl italic text-gold/70">0{{ i + 1 }}</span>
+            <span class="uppercase tracking-[0.2em]">{{ p.categoria }}</span>
+          </div>
+          <h3 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">{{ p.nombre }}</h3>
+          <p class="mt-5 leading-relaxed text-mute">{{ p.resumen }}</p>
+          <ul class="mt-6 space-y-3">
+            @for (pt of p.puntos.slice(0, 3); track pt) {
+              <li class="flex gap-3 text-[0.95rem] leading-relaxed text-ivory/85">
+                <span class="mt-[0.7em] h-px w-4 shrink-0 bg-gold"></span>{{ pt }}
+              </li>
+            }
+          </ul>
+
+          @if (miniaturas(p.galeria).length > 1) {
+            <div class="mt-7">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-mute">{{ ui().porDentro }}</p>
+              <div class="mt-3 flex gap-2.5">
+                @for (m of miniaturas(p.galeria); track m.src) {
+                  <button type="button" (click)="galeria.abrir(p.galeria, m.i)" [attr.aria-label]="ui().ampliar + ': ' + p.galeria[m.i].alt"
+                          class="group/mini relative aspect-[16/10] w-1/4 overflow-hidden rounded-lg border border-line transition hover:-translate-y-0.5 hover:border-gold/60">
+                    <img [src]="m.src" alt="" loading="lazy" class="size-full object-cover object-top transition duration-500 group-hover/mini:scale-110" />
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a [routerLink]="idioma.caso(p.id)"
+               class="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-noir shadow-[0_10px_30px_-12px] shadow-gold/70 transition hover:-translate-y-0.5 hover:brightness-110">
+              {{ ui().verCaso }}
+              <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            @if (p.demo) {
+              <a [href]="p.demo" target="_blank" rel="noopener"
+                 class="group inline-flex items-center gap-2 border-b border-gold/40 pb-1 text-sm font-medium text-gold-2 transition hover:border-gold">
+                {{ ui().verVivo }}
+                <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- ============ Más proyectos ============ -->
+<section class="border-t border-line bg-ink-2/40">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div appReveal class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().masEyebrow }}</p>
+        <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">{{ ui().masH2a }} <em class="text-gold-grad">{{ ui().masH2b }}</em></h2>
+        <p class="mt-6 text-lg text-mute">{{ ui().masTexto }}</p>
+      </div>
+      <a [href]="perfil.github" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm text-mute transition hover:border-gold/60 hover:text-gold-2">
+        <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        {{ ui().verGithub }}
+      </a>
+    </div>
+
+    <div class="mt-16 grid gap-8 lg:grid-cols-2">
+      @for (o of t().otros; track o.nombre; let i = $index) {
+        <article appReveal [revealDelay]="i * 140" class="borde-oro group flex flex-col rounded-3xl bg-ink-3/60 p-3 transition duration-500 hover:bg-ink-3 sm:p-4">
+          <!-- Maqueta -->
+          <div class="relative rounded-2xl bg-gradient-to-br from-gold/15 via-transparent to-transparent px-5 pt-6 pb-10 sm:px-8 sm:pt-8">
+            <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-ink text-left shadow-2xl shadow-black/40 transition duration-700 group-hover:-translate-y-1"
+                    [attr.aria-label]="ui().abrirGaleria + ' ' + o.nombre"
+                    (click)="galeria.abrir([{ src: o.img, alt: o.alt }, { src: o.imgExtra, alt: o.nombre, movil: o.extraMovil }])">
+              <div class="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5">
+                <span class="size-2 rounded-full bg-fg/15"></span><span class="size-2 rounded-full bg-fg/15"></span><span class="size-2 rounded-full bg-fg/15"></span>
+                <span class="ml-2 truncate rounded bg-fg/5 px-2.5 py-0.5 text-[10px] text-mute">{{ o.url }}</span>
+              </div>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img [src]="o.img" [alt]="o.alt" width="1440" height="900" loading="lazy" class="size-full object-cover object-top transition duration-[1.2s] group-hover:scale-[1.03]" />
+              </div>
+            </button>
+            @if (o.extraMovil) {
+              <div class="pointer-events-none absolute right-3 -bottom-2 w-[24%] overflow-hidden rounded-[1.2rem] border-[4px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/60 transition duration-700 group-hover:-translate-y-2 group-hover:rotate-2 sm:right-5" aria-hidden="true">
+                <img [src]="o.imgExtra" alt="" width="780" height="1688" loading="lazy" class="block w-full rounded-[0.9rem]" />
+              </div>
+            } @else {
+              <div class="pointer-events-none absolute right-3 -bottom-2 w-[42%] overflow-hidden rounded-lg border-[3px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/60 transition duration-700 group-hover:-translate-y-2 group-hover:rotate-1 sm:right-5" aria-hidden="true">
+                <img [src]="o.imgExtra" alt="" width="1440" height="900" loading="lazy" class="block aspect-[16/10] w-full rounded object-cover object-top" />
+              </div>
+            }
+          </div>
+
+          <!-- Texto -->
+          <div class="flex flex-1 flex-col px-4 pt-8 pb-5 sm:px-6">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.2em] text-mute">
+              <span class="text-gold">{{ o.categoria }}</span><span>{{ o.anio }}</span>
+            </div>
+            <h3 class="mt-3 font-display text-4xl leading-tight">{{ o.nombre }}</h3>
+            <p class="mt-4 leading-relaxed text-mute">{{ o.descripcion }}</p>
+            <ul class="mt-6 space-y-2.5">
+              @for (pt of o.puntos; track pt) {
+                <li class="flex gap-3 text-[0.94rem] leading-relaxed text-ivory/85">
+                  <svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ pt }}
+                </li>
+              }
+            </ul>
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+              <ul class="flex flex-wrap gap-2" [attr.aria-label]="ui().tecnologias">
+                @for (s of o.stack; track s) {
+                  <li class="rounded-full border border-line bg-fg/[0.03] px-3 py-1 text-xs text-mute">{{ s }}</li>
+                }
+              </ul>
+              <a [href]="o.repo.url" target="_blank" rel="noopener"
+                 class="inline-flex items-center gap-2 rounded-full bg-fg/[0.06] px-4 py-2 text-sm font-medium text-gold-2 transition hover:bg-gold hover:text-noir">
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+                {{ ui().verCodigo }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Servicios ============ -->
+<section id="servicios" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+  <div appReveal class="mx-auto max-w-3xl text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().servEyebrow }}</p>
+    <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">{{ ui().servH2a }} <em class="text-gold-grad">{{ ui().servH2b }}</em></h2>
+    <p class="mt-6 text-lg text-mute">{{ ui().servTexto }}</p>
+  </div>
+  <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    @for (s of t().servicios; track s.icono; let i = $index) {
+      <div appReveal [revealDelay]="i * 100" class="borde-oro group rounded-2xl bg-gradient-to-b from-fg/[0.04] to-transparent p-7 transition duration-500 hover:-translate-y-1">
+        <div class="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold-2 transition group-hover:bg-gold group-hover:text-noir">
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            @switch (s.icono) {
+              @case ('web') { <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/> }
+              @case ('tienda') { <path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/> }
+              @case ('panel') { <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/> }
+              @default { <path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A3.8 3.8 0 0 1 17.5 18H7Z"/><path d="m9.5 13.5 2 2 3.5-4"/> }
+            }
+          </svg>
+        </div>
+        <h3 class="mt-6 text-lg font-semibold">{{ s.titulo }}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-mute">{{ s.texto }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ============ Herramientas ============ -->
+<section id="herramientas" class="relative overflow-hidden border-t border-line bg-ink-2/40">
+  <div aria-hidden="true" class="halo pointer-events-none absolute -top-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-[120px]"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <div appReveal class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().herrEyebrow }}</p>
+      <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">{{ ui().herrH2a }} <em class="text-gold-grad">{{ ui().herrH2b }}</em> {{ ui().herrH2c }}</h2>
+      <p class="mt-6 text-lg text-mute">{{ ui().herrTexto }}</p>
+    </div>
+
+    <!-- Especialidad -->
+    <div appReveal class="borde-oro relative mt-16 overflow-hidden rounded-3xl bg-gradient-to-br from-gold/[0.12] via-ink-3/70 to-ink-3/70 p-8 sm:p-12">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full bg-gold/20 blur-[90px]"></div>
+      <div class="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+        <div class="max-w-xl">
+          <p class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold-2">
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor" aria-hidden="true"><path d="m12 2 2.6 6.6L21.5 9l-5.3 4.5L18 20.5 12 16.8 6 20.5l1.8-7L2.5 9l6.9-.4L12 2Z"/></svg>
+            {{ ui().especialidad }}
+          </p>
+          <h3 class="mt-5 font-display text-4xl leading-tight sm:text-5xl">Angular <span class="text-gold">·</span> NestJS <span class="text-gold">·</span> PostgreSQL</h3>
+          <p class="mt-4 leading-relaxed text-mute">{{ ui().especialidadTexto }}</p>
+        </div>
+        <ul class="flex items-center justify-center gap-4 sm:gap-6">
+          @for (l of especialidad; track l.nombre; let last = $last) {
+            <li class="flex items-center gap-4 sm:gap-6">
+              <div class="logo-chip flex flex-col items-center gap-3" [style.--marca]="l.color || null">
+                <span class="logo-orbe grid size-20 place-items-center rounded-3xl border border-line sm:size-24">
+                  <svg viewBox="0 0 24 24" class="size-10 sm:size-12" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+                </span>
+                <span class="text-sm font-medium">{{ l.nombre }}</span>
+              </div>
+              @if (!last) { <span class="mb-8 h-px w-6 bg-gradient-to-r from-gold/0 via-gold to-gold/0 sm:w-10" aria-hidden="true"></span> }
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Grupos -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-6">
+      @for (g of grupos; track g.grupo; let gi = $index) {
+        <div appReveal [revealDelay]="(gi % 3) * 100"
+             class="borde-oro group/card relative overflow-hidden rounded-3xl bg-ink-3/60 p-7 transition duration-500 hover:bg-ink-3 sm:p-8"
+             [class]="gi < 2 ? 'lg:col-span-3' : 'lg:col-span-2'">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{{ t().herramientas[g.grupo].grupo || g.grupo }}</p>
+              <h3 class="mt-3 font-display text-3xl leading-tight">{{ t().herramientas[g.grupo].titulo }}</h3>
+            </div>
+            <span class="font-display text-4xl italic text-gold/25 transition group-hover/card:text-gold/60">0{{ gi + 1 }}</span>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-mute">{{ t().herramientas[g.grupo].texto }}</p>
+          <ul class="mt-7 grid gap-x-2 gap-y-5" [class]="gi < 2 ? 'grid-cols-4' : 'grid-cols-3'">
+            @for (l of g.logos; track l.nombre) {
+              <li class="logo-chip group flex flex-col items-center gap-2 text-center" [style.--marca]="l.color || null" [title]="l.nombre">
+                <span class="logo-orbe grid size-14 place-items-center rounded-2xl border border-line transition duration-300 group-hover:-translate-y-1">
+                  @if (l.path) {
+                    <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
+                  } @else {
+                    <span class="text-[11px] font-bold tracking-wider" aria-hidden="true">{{ l.sigla }}</span>
+                  }
+                </span>
+                <span class="text-[11px] leading-tight text-mute transition group-hover:text-ivory">{{ l.nombre }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Experiencia ============ -->
+<section id="experiencia" class="border-t border-line">
+  <div class="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div appReveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().trayectoria }}</p>
+        <h2 class="mt-5 font-display text-5xl leading-tight">{{ ui().experiencia }}</h2>
+      </div>
+      <ol class="mt-12 border-l border-line">
+        @for (x of t().experiencia; track $index; let i = $index) {
+          <li appReveal [revealDelay]="i * 80" class="relative pb-11 pl-8 last:pb-0">
+            <span class="absolute -left-[5px] top-2 size-[9px] rounded-full border border-gold bg-ink" [class.bg-gold]="i < 2"></span>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold/80">{{ x.periodo }}</p>
+            <h3 class="mt-2 text-xl font-semibold">{{ x.rol }}</h3>
+            <p class="mt-1 font-display text-lg italic text-ivory/70">{{ x.lugar }}</p>
+            <p class="mt-3 max-w-xl leading-relaxed text-mute">{{ x.texto }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div appReveal class="borde-oro sticky top-24 overflow-hidden rounded-2xl bg-ink-3/70">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <img src="/img/manuel.webp" alt="Manuel Alexandro Legra" width="480" height="480" loading="lazy"
+               class="size-full object-cover object-[50%_25%]" />
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-3 to-transparent"></div>
+        </div>
+        <div class="relative -mt-10 p-8 pt-0">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().sobreMi }}</p>
+          <h3 class="mt-3 font-display text-3xl leading-tight">{{ perfil.nombre }} {{ perfil.apellidos }}</h3>
+          <p class="mt-1 text-sm text-mute">{{ ui().profesion }} · {{ t().ubicacion }}</p>
+          <p class="mt-5 leading-relaxed text-ivory/85">{{ ui().bio }}</p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-xs text-mute">
+            @for (x of ui().idiomas; track x) {
+              <li class="rounded-full border border-line px-3 py-1">{{ x }}</li>
+            }
+          </ul>
+          <a [href]="perfil.cv" download class="group mt-9 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 text-sm font-medium text-gold-2 transition hover:bg-gold hover:text-noir">
+            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+            {{ ui().descargarCv }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Proceso ============ -->
+<section id="proceso" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+  <div appReveal class="max-w-3xl">
+    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().procEyebrow }}</p>
+    <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl">{{ ui().procH2a }} <em class="text-gold-grad">{{ ui().procH2b }}</em></h2>
+  </div>
+  <ol class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    @for (p of t().proceso; track p.paso; let i = $index) {
+      <li appReveal [revealDelay]="i * 110" class="group bg-ink p-8 transition hover:bg-ink-2">
+        <p class="font-display text-6xl italic text-gold/30 transition group-hover:text-gold/70">{{ p.paso }}</p>
+        <h3 class="mt-6 text-lg font-semibold">{{ p.titulo }}</h3>
+        <p class="mt-3 text-sm leading-relaxed text-mute">{{ p.texto }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<!-- ============ Preguntas frecuentes ============ -->
+<section id="preguntas" class="border-t border-line bg-ink-2/40">
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-12">
+    <div appReveal class="lg:col-span-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().faqEyebrow }}</p>
+      <h2 class="mt-5 font-display text-5xl leading-tight">{{ ui().faqH2a }} <em class="text-gold-grad">{{ ui().faqH2b }}</em></h2>
+      <p class="mt-6 text-lg text-mute">{{ ui().faqTexto }}</p>
+      <a [href]="idioma.waUrl()" target="_blank" rel="noopener"
+         class="mt-8 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 text-sm font-medium text-gold-2 transition hover:bg-gold hover:text-noir">
+        <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path [attr.d]="iconoWa"/></svg>
+        {{ ui().escribeme }}
+      </a>
+    </div>
+    <div class="lg:col-span-8">
+      @for (f of t().faq; track $index; let i = $index) {
+        <details appReveal [revealDelay]="i * 60" class="pregunta group border-b border-line" [attr.open]="i === 0 ? '' : null">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg font-medium transition hover:text-gold-2 sm:text-xl">
+            <span class="flex items-baseline gap-5">
+              <span class="font-display text-base italic text-gold/60">0{{ i + 1 }}</span>
+              {{ f.p }}
+            </span>
+            <span class="grid size-9 shrink-0 place-items-center rounded-full border border-line text-gold transition duration-300 group-open:rotate-45 group-open:border-gold/60 group-open:bg-gold/10" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="max-w-2xl pb-7 pl-10 leading-relaxed text-mute">{{ f.r }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Contacto ============ -->
+<section id="contacto" class="relative overflow-hidden border-t border-line">
+  <div aria-hidden="true" class="halo pointer-events-none absolute -bottom-60 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-gold/15 blur-[140px]"></div>
+  <div class="relative mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
+    <div class="text-center">
+      <h2 appReveal class="font-display text-[clamp(2.8rem,7vw,5.5rem)] leading-[1.02]">
+        {{ ui().contH2a }}<br /><em class="text-gold-grad">{{ ui().contH2b }}</em>
+      </h2>
+      <p appReveal [revealDelay]="100" class="mx-auto mt-7 max-w-xl text-lg text-mute">{{ ui().contTexto }}</p>
+    </div>
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+      <div appReveal class="borde-oro rounded-3xl bg-ink-3/80 p-7 shadow-2xl shadow-black/30 backdrop-blur sm:p-10">
+        <app-formulario />
+      </div>
+      <div appReveal [revealDelay]="120" class="borde-oro flex flex-col items-center justify-center rounded-3xl bg-gradient-to-b from-gold/[0.10] to-ink-3/60 p-8 text-center sm:p-10">
+        <img src="/img/manuel.webp" alt="" width="112" height="112" loading="lazy"
+             class="size-28 rounded-full object-cover ring-2 ring-gold/60 ring-offset-4 ring-offset-ink-3" />
+        <p class="mt-6 font-display text-3xl">{{ perfil.nombre }}</p>
+        <p class="mt-1 text-sm text-mute">{{ t().titulo }}</p>
+        <p class="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-gold">{{ ui().contDirecto }}</p>
+        <div class="mt-4 flex w-full flex-col gap-3">
+          <a [href]="idioma.waUrl()" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-3 rounded-full bg-gold px-6 py-3.5 font-semibold text-noir shadow-[0_10px_40px_-12px] shadow-gold/70 transition hover:-translate-y-0.5 hover:brightness-110">
+            <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path [attr.d]="iconoWa"/></svg>
+            {{ perfil.whatsapp }}
+          </a>
+          <a [href]="'mailto:' + perfil.email"
+             class="inline-flex items-center justify-center gap-3 rounded-full border border-line px-6 py-3.5 font-medium transition hover:border-gold/60 hover:text-gold-2">
+            <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+            <span class="truncate">{{ perfil.email }}</span>
+          </a>
+        </div>
+        <p class="mt-8 text-sm text-mute">{{ t().ubicacion }} · {{ ui().clientesPaises }}</p>
+      </div>
+    </div>
+  </div>
+</section>

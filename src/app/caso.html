@@ -1,0 +1,187 @@
+@let d = p();
+
+<!-- ============ Cabecera del caso ============ -->
+<section class="relative overflow-hidden pt-28 pb-16 sm:pt-36">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="halo absolute -top-48 left-1/3 h-[34rem] w-[34rem] rounded-full bg-gold/15 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,var(--c-grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--c-grid)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <a [routerLink]="idioma.inicio()" fragment="proyectos"
+       class="rise group inline-flex items-center gap-2 text-sm text-mute transition hover:text-gold-2">
+      <svg viewBox="0 0 24 24" class="size-4 transition group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      {{ ui().volver }}
+    </a>
+
+    <div class="mt-10 grid items-end gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="rise flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm text-mute" style="animation-delay:.05s">
+          <span class="font-display text-5xl italic text-gold/70">{{ numero() }}</span>
+          <span class="uppercase tracking-[0.22em]">{{ d.categoria }}</span>
+        </div>
+        <h1 class="rise mt-4 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] tracking-tight" style="animation-delay:.1s">{{ d.nombre }}</h1>
+        <p class="rise mt-7 max-w-2xl text-lg leading-relaxed text-mute sm:text-xl" style="animation-delay:.18s">{{ d.resumen }}</p>
+      </div>
+      <div class="rise flex flex-wrap gap-3 lg:col-span-4 lg:justify-end" style="animation-delay:.26s">
+        @if (d.demo) {
+          <a [href]="d.demo" target="_blank" rel="noopener"
+             class="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3.5 font-semibold text-noir shadow-[0_10px_40px_-10px] shadow-gold/70 transition hover:-translate-y-0.5 hover:brightness-110">
+            {{ ui().verVivo }}
+            <svg viewBox="0 0 24 24" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        }
+        <a [href]="waCaso()" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-medium transition hover:border-gold/60 hover:text-gold-2">
+          <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path [attr.d]="iconoWa"/></svg>
+          {{ ui().hablemos }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Ficha -->
+    <dl class="rise mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" style="animation-delay:.32s">
+      <div class="bg-ink/90 p-6">
+        <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{{ ui().cliente }}</dt>
+        <dd class="mt-2 text-ivory/90">{{ d.cliente }}</dd>
+      </div>
+      <div class="bg-ink/90 p-6">
+        <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{{ ui().anio }}</dt>
+        <dd class="mt-2 text-ivory/90">{{ d.anio }}</dd>
+      </div>
+      <div class="bg-ink/90 p-6">
+        <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{{ ui().tecnologias }}</dt>
+        <dd class="mt-2 text-ivory/90">{{ d.stack.slice(0, 4).join(' · ') }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ Captura principal ============ -->
+<section class="mx-auto max-w-7xl px-5 sm:px-8">
+  <div class="rise relative" style="animation-delay:.36s">
+    <div appInclinar="3">
+      <button type="button" (click)="galeria.abrir(d.galeria, principal())" [attr.aria-label]="ui().abrirGaleria + ' ' + d.nombre"
+              class="group borde-oro relative block w-full cursor-zoom-in overflow-hidden rounded-3xl bg-ink-3 text-left shadow-2xl shadow-black/50">
+        <div class="flex items-center gap-1.5 border-b border-line px-5 py-3.5">
+          <span class="size-3 rounded-full bg-fg/15"></span><span class="size-3 rounded-full bg-fg/15"></span><span class="size-3 rounded-full bg-fg/15"></span>
+          <span class="ml-3 truncate rounded-md bg-fg/5 px-3 py-0.5 text-xs text-mute">{{ d.demo?.replace('https://', '') }}</span>
+        </div>
+        <img [src]="d.img" [alt]="d.alt" width="1440" height="900" class="block w-full transition duration-[1.2s] group-hover:scale-[1.02]" fetchpriority="high" />
+        <div class="brillo-vidrio" aria-hidden="true"></div>
+      </button>
+      <div class="profundo absolute -bottom-10 right-4 w-[20%] min-w-24 overflow-hidden rounded-[1.6rem] border-[6px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/70 sm:right-10" aria-hidden="true">
+        <img [src]="d.imgMovil" alt="" width="780" height="1688" class="block w-full rounded-[1.1rem]" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reto · Solución · Resultado ============ -->
+<section class="mx-auto max-w-7xl px-5 pt-32 pb-24 sm:px-8">
+  <div class="grid gap-6 lg:grid-cols-3">
+    <article appReveal class="borde-oro rounded-3xl bg-ink-3/60 p-8 sm:p-10">
+      <p class="font-display text-5xl italic text-gold/40">01</p>
+      <h2 class="mt-5 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{{ ui().reto }}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ivory/90">{{ d.reto }}</p>
+    </article>
+    <article appReveal [revealDelay]="120" class="borde-oro rounded-3xl bg-ink-3/60 p-8 sm:p-10">
+      <p class="font-display text-5xl italic text-gold/40">02</p>
+      <h2 class="mt-5 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{{ ui().solucion }}</h2>
+      <ul class="mt-5 space-y-3.5">
+        @for (pt of d.puntos; track pt) {
+          <li class="flex gap-3 leading-relaxed text-ivory/85">
+            <span class="mt-[0.75em] h-px w-4 shrink-0 bg-gold"></span>{{ pt }}
+          </li>
+        }
+      </ul>
+    </article>
+    <article appReveal [revealDelay]="240" class="borde-oro rounded-3xl bg-gradient-to-br from-gold/[0.14] to-ink-3/60 p-8 sm:p-10">
+      <p class="font-display text-5xl italic text-gold/60">03</p>
+      <h2 class="mt-5 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{{ ui().resultado }}</h2>
+      <ul class="mt-5 space-y-3.5">
+        @for (r of d.resultados; track r) {
+          <li class="flex gap-3 leading-relaxed text-ivory/90">
+            <svg viewBox="0 0 24 24" class="mt-1 size-5 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ r }}
+          </li>
+        }
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ Galería ============ -->
+<section class="border-t border-line bg-ink-2/40">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
+    <div appReveal class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-gold">{{ ui().galeria }}</p>
+        <h2 class="mt-5 font-display text-5xl leading-tight sm:text-6xl"><em class="text-gold-grad">{{ ui().galeriaH2 }}</em></h2>
+        <p class="mt-5 text-mute">{{ ui().galeriaTexto }}</p>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-5 sm:grid-cols-2">
+      @for (img of escritorio(); track img.src; let k = $index) {
+        <button type="button" appReveal [revealDelay]="(k % 2) * 100" (click)="galeria.abrir(d.galeria, img.i)"
+                class="group borde-oro relative cursor-zoom-in overflow-hidden rounded-2xl bg-ink-3 text-left shadow-xl shadow-black/30"
+                [class.sm:col-span-2]="k === 0 && escritorio().length % 2 === 1"
+                [attr.aria-label]="ui().ampliar + ': ' + img.alt">
+          <img [src]="img.src" [alt]="img.alt" width="1440" height="900" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" />
+          <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-5 pt-14 pb-4 text-sm text-white/90">{{ img.alt }}</span>
+        </button>
+      }
+    </div>
+
+    @if (moviles().length) {
+      <div class="mt-5 flex flex-wrap justify-center gap-5 rounded-2xl border border-line bg-ink/40 px-5 py-10">
+        @for (img of moviles(); track img.src; let k = $index) {
+          <button type="button" appReveal [revealDelay]="k * 100" (click)="galeria.abrir(d.galeria, img.i)"
+                  class="group w-[42%] max-w-[220px] cursor-zoom-in overflow-hidden rounded-[1.6rem] border-[6px] border-ink-3 bg-ink-3 shadow-2xl shadow-black/50 transition duration-500 hover:-translate-y-1.5 sm:w-[180px]"
+                  [attr.aria-label]="ui().ampliar + ': ' + img.alt">
+            <img [src]="img.src" [alt]="img.alt" loading="lazy" class="block aspect-[9/19.5] w-full rounded-[1.1rem] object-cover object-top" />
+          </button>
+        }
+      </div>
+    }
+
+    <ul class="mt-12 flex flex-wrap gap-2" [attr.aria-label]="ui().tecnologias">
+      @for (s of d.stack; track s) {
+        <li class="rounded-full border border-line bg-fg/[0.03] px-3.5 py-1.5 text-sm text-mute">{{ s }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Llamada a la acción ============ -->
+<section class="relative overflow-hidden border-t border-line">
+  <div aria-hidden="true" class="halo pointer-events-none absolute -bottom-60 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-gold/15 blur-[140px]"></div>
+  <div class="relative mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
+    <h2 appReveal class="font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.05]">{{ ui().ctaCaso }}</h2>
+    <p appReveal [revealDelay]="100" class="mx-auto mt-6 max-w-xl text-lg text-mute">{{ ui().ctaCasoTexto }}</p>
+    <div appReveal [revealDelay]="180" class="mt-10 flex flex-wrap justify-center gap-4">
+      <a [href]="waCaso()" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-lg font-semibold text-noir shadow-[0_10px_50px_-10px] shadow-gold/70 transition hover:-translate-y-0.5 hover:brightness-110">
+        <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path [attr.d]="iconoWa"/></svg>
+        {{ ui().escribeme }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Anterior / siguiente ============ -->
+<nav class="border-t border-line" [attr.aria-label]="ui().siguiente">
+  <div class="mx-auto grid max-w-7xl gap-px bg-line sm:grid-cols-2">
+    @for (o of [anterior(), siguiente()]; track $index; let primero = $first) {
+      <a [routerLink]="idioma.caso(o.id)" class="group relative flex items-center gap-5 overflow-hidden bg-ink p-6 transition hover:bg-ink-2 sm:p-8"
+         [class.sm:flex-row-reverse]="!primero" [class.sm:text-right]="!primero">
+        <img [src]="o.img" alt="" loading="lazy" class="aspect-[16/10] w-28 shrink-0 rounded-lg border border-line object-cover object-top transition duration-500 group-hover:scale-105 sm:w-40" />
+        <div class="min-w-0">
+          <p class="text-xs uppercase tracking-[0.2em] text-mute">{{ primero ? ui().anterior : ui().siguiente }}</p>
+          <p class="mt-1 truncate font-display text-2xl transition group-hover:text-gold-2 sm:text-3xl">{{ o.nombre }}</p>
+          <p class="mt-1 truncate text-sm text-mute">{{ o.categoria }}</p>
+        </div>
+      </a>
+    }
+  </div>
+</nav>

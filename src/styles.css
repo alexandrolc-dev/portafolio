@@ -143,8 +143,10 @@ body {
 }
 
 /* Borde con degradado dorado */
-.borde-oro {
-  position: relative;
+@layer components {
+  .borde-oro {
+    position: relative;
+  }
 }
 .borde-oro::after {
   content: "";
@@ -195,4 +197,125 @@ body {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.06),
     0 12px 32px -10px color-mix(in srgb, var(--tono) 70%, transparent);
+}
+
+/* ---------- Titular con palabra que rota ---------- */
+.rotador {
+  display: grid;
+}
+.rotador-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(10px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+  pointer-events: none;
+}
+.rotador-item.activo {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+
+/* ---------- Inclinación 3D con el ratón ---------- */
+.inclinable {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.inclinable.inclinando {
+  transition-duration: 0.12s;
+}
+.inclinable .profundo {
+  transform: translateZ(60px);
+}
+/* Reflejo de luz que sigue al ratón */
+.brillo-vidrio {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.16), transparent 45%);
+  mix-blend-mode: soft-light;
+}
+.inclinando .brillo-vidrio {
+  opacity: 1;
+}
+
+/* ---------- Brillo dorado que sigue al cursor ---------- */
+.brillo-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-gold) 13%, transparent), transparent 62%);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+.brillo-cursor.visible {
+  opacity: 1;
+}
+.claro .brillo-cursor {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-gold) 10%, transparent), transparent 62%);
+}
+
+/* ---------- WhatsApp flotante ---------- */
+.flotante {
+  isolation: isolate;
+}
+.flotante.oculto {
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  pointer-events: none;
+}
+.panel-entra {
+  animation: panel 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes panel {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+.pregunta[open] > p {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotador-item {
+    transition: none;
+  }
+  .inclinable {
+    transform: none;
+  }
+  .brillo-cursor {
+    display: none;
+  }
+  .panel-entra,
+  .pregunta[open] > p {
+    animation: none;
+  }
+}
+@media (pointer: coarse) {
+  .brillo-cursor {
+    display: none;
+  }
 }
