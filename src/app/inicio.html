@@ -347,14 +347,14 @@
           <ul class="mt-7 grid gap-x-2 gap-y-5" [class]="gi < 2 ? 'grid-cols-4' : 'grid-cols-3'">
             @for (l of g.logos; track l.nombre) {
               <li class="logo-chip group flex flex-col items-center gap-2 text-center" [style.--marca]="l.color || null" [title]="l.nombre">
-                <span class="logo-orbe grid size-14 place-items-center rounded-2xl border border-line transition duration-300 group-hover:-translate-y-1">
+                <span class="logo-orbe grid size-14 place-items-center rounded-2xl border border-line">
                   @if (l.path) {
                     <svg viewBox="0 0 24 24" class="size-7" fill="currentColor" aria-hidden="true"><path [attr.d]="l.path"/></svg>
                   } @else {
                     <span class="text-[11px] font-bold tracking-wider" aria-hidden="true">{{ l.sigla }}</span>
                   }
                 </span>
-                <span class="text-[11px] leading-tight text-mute transition group-hover:text-ivory">{{ l.nombre }}</span>
+                <span class="text-[11px] leading-tight text-mute transition-colors duration-500 group-hover:text-ivory">{{ l.nombre }}</span>
               </li>
             }
           </ul>
