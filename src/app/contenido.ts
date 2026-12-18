@@ -542,7 +542,7 @@ const EN: Contenido = {
     disponible: 'Available for new projects',
     rota: [
       { a: 'websites & systems', b: 'Complete' },
-      { a: 'online stores', b: 'Complete' },
+      { a: 'e-commerce stores', b: 'Complete' },
       { a: 'management systems', b: 'Complete' },
       { a: 'point-of-sale systems', b: 'Complete' },
     ],

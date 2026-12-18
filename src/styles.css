@@ -205,6 +205,7 @@ body {
 }
 .rotador-item {
   grid-area: 1 / 1;
+  align-self: start;
   opacity: 0;
   transform: translateY(0.35em);
   filter: blur(10px);
