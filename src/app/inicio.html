@@ -207,7 +207,7 @@
 
     <div class="mt-16 grid gap-8 lg:grid-cols-2">
       @for (o of t().otros; track o.nombre; let i = $index) {
-        <article appReveal [revealDelay]="i * 140" class="borde-oro group flex flex-col rounded-3xl bg-ink-3/60 p-3 transition duration-500 hover:bg-ink-3 sm:p-4">
+        <article appReveal [revealDelay]="i * 140" class="borde-oro group flex min-w-0 flex-col rounded-3xl bg-ink-3/60 p-3 transition duration-500 hover:bg-ink-3 sm:p-4">
           <!-- Maqueta -->
           <div class="relative rounded-2xl bg-gradient-to-br from-gold/15 via-transparent to-transparent px-5 pt-6 pb-10 sm:px-8 sm:pt-8">
             <button type="button" class="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-ink text-left shadow-2xl shadow-black/40 transition duration-700 group-hover:-translate-y-1"

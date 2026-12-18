@@ -30,7 +30,7 @@ export class Galeria {
     @if (g.abierta()) {
       <div class="visor fixed inset-0 z-[70] flex flex-col bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true"
            [attr.aria-label]="g.actual()?.alt" (click)="g.cerrar()">
-        <div class="flex items-center justify-between gap-4 px-5 py-4 text-sm text-white/70">
+        <div class="flex items-center justify-between gap-4 px-5 py-4 text-sm text-white/70 [@media(max-height:520px)]:py-2">
           <span class="tabular-nums">{{ g.indice() + 1 }} {{ t().de }} {{ g.imagenes().length }}</span>
           <button #cerrar type="button" (click)="g.cerrar()" [attr.aria-label]="t().cerrar"
                   class="grid size-11 place-items-center rounded-full border border-white/15 text-white transition hover:border-white/40 hover:bg-white/10">
@@ -53,9 +53,9 @@ export class Galeria {
             </button>
           }
         </figure>
-        <figcaption class="px-5 pt-4 text-center text-sm text-white/80" (click)="$event.stopPropagation()">{{ g.actual()?.alt }}</figcaption>
+        <figcaption class="px-5 pt-4 pb-4 text-center text-sm text-white/80 [@media(max-height:520px)]:pt-2" (click)="$event.stopPropagation()">{{ g.actual()?.alt }}</figcaption>
         @if (g.imagenes().length > 1) {
-          <div class="flex justify-center gap-2 overflow-x-auto px-5 pt-4 pb-5" (click)="$event.stopPropagation()">
+          <div class="flex justify-center gap-2 overflow-x-auto px-5 pt-4 pb-5 [@media(max-height:520px)]:hidden" (click)="$event.stopPropagation()">
             @for (img of g.imagenes(); track img.src; let i = $index) {
               <button type="button" (click)="g.indice.set(i)" [attr.aria-label]="img.alt" [attr.aria-current]="i === g.indice()"
                       class="h-14 shrink-0 overflow-hidden rounded-lg border-2 transition"
